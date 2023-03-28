@@ -1,4 +1,4 @@
-baseURL = 'http://patrickgraham.net'
+baseURL = 'https://patrickgraham.net'
 languageCode = 'en-us'
 title = 'Code Meets Roots'
 theme = 'hugo-chronicles'

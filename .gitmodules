@@ -1,0 +1,3 @@
+[submodule "themes/hugo-chronicles"]
+	path = themes/hugo-chronicles
+	url = git@github.com:Pabreetzio/hugo-chronicles.git

@@ -1,4 +1,29 @@
-baseURL = 'http://hugo-quickstart-template.netlify.com'
+baseURL = 'http://patrickgraham.net'
 languageCode = 'en-us'
-title = 'Netlify + Hugo Quickstart'
-theme = 'netlify-basic'
+title = 'Code Meets Roots'
+theme = 'hugo-chronicles'
+
+[params]
+    AuthorName = 'Patrick Graham'
+    GitHubUser = 'Pabreetzio'
+    Subtitle = 'Unraveling Family History Through Technology and Expertise'
+    Intro = "Welcome to Patrick Graham's Genealogy Blog! My name is Patrick Graham, and I'm a professional software developer with a passion for uncovering the hidden stories of my ancestors. In my spare time, I love exploring the world of genealogy and learning about the people who came before me. I created this blog as a space to share my own family history, provide tips and tricks for fellow genealogists, and showcase the innovative tools I've developed to help others on their journey of self-discovery."
+[[menu.main]]
+  identifier = "surnames"
+  name = "Surnames"
+  url = "/surnames/"
+  weight = 1
+
+[[menu.main]]
+  identifier = "ancestors"
+  name = "Ancestors"
+  url = "/ancestors/"
+  weight = 2
+
+[[menu.main]]
+  identifier = "technology"
+  name = "Technology"
+  url = "/technology/"
+  weight = 3
+
+  

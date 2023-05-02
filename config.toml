@@ -1,29 +1,48 @@
 baseURL = 'https://patrickgraham.net'
 languageCode = 'en-us'
-title = 'Code Meets Roots'
-theme = 'hugo-chronicles'
+title = "Developing Legacy"
+theme = 'ramium'
 
 [params]
     AuthorName = 'Patrick Graham'
     GitHubUser = 'Pabreetzio'
+    GithubProfile = 'Pabreetzio'
+    FacebookProfile = 'DevelopingLegacy'
     Subtitle = 'Unraveling Family History Through Technology and Expertise'
     Intro = "Welcome to Patrick Graham's Genealogy Blog! My name is Patrick Graham, and I'm a professional software developer with a passion for uncovering the hidden stories of my ancestors. In my spare time, I love exploring the world of genealogy and learning about the people who came before me. I created this blog as a space to share my own family history, provide tips and tricks for fellow genealogists, and showcase the innovative tools I've developed to help others on their journey of self-discovery."
-[[menu.main]]
-  identifier = "surnames"
-  name = "Surnames"
-  url = "/surnames/"
-  weight = 1
+    googleSearch = "google-search-code"
+    showDate = true # make false if dont want to show date for evergeen articles
+    math = false # best to enable this in the front matter of a page
+    githubLink = "pabreetzio/patrickgraham.net/"
+    tagsInHome = 40     # set zero to not show in home page
+    sectionsInHome = 5  # set zero to not show in home page
+    paginatePostsPerPage = 5
+    paginateTagsPerPage = 6
 
-[[menu.main]]
-  identifier = "ancestors"
-  name = "Ancestors"
-  url = "/ancestors/"
-  weight = 2
 
-[[menu.main]]
-  identifier = "technology"
-  name = "Technology"
-  url = "/technology/"
-  weight = 3
+  [taxonomies]
+    tag = "tags"
 
-  
+    [markup.goldmark.renderer]
+    unsafe = true
+
+[menu]
+    [[menu.main]]
+        name = "Home"
+        url = "/"
+        weight = 1
+
+    [[menu.main]]
+        identifier = "posts"
+        name = "Posts"
+        url = "/posts/"
+        weight = 2
+    [[menu.main]]
+        identifier = "tags"
+        name = "Tags"
+        url = "/tags/"
+        weight = 3    
+    [[menu.main]]
+        name = "Authored by Family"
+        url = "/family-writings/"
+        weight = 3

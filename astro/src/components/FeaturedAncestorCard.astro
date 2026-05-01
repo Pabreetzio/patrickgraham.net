@@ -1,0 +1,32 @@
+---
+import { withBase } from '../lib/url';
+
+interface Props {
+  name: string;
+  dates: string;
+  relationship?: string;
+  blurb: string;
+  image: string;
+  href: string;
+  pronoun: 'his' | 'her';
+}
+
+const { name, dates, relationship, blurb, image, href, pronoun } = Astro.props;
+---
+
+<article class="ancestor-card">
+  <a href={withBase(href)} class="ancestor-card-image-link" aria-label={`Read ${name}'s story`}>
+    <img src={withBase(image)} alt={name} class="ancestor-card-image" />
+  </a>
+  <div class="ancestor-card-body">
+    <h3 class="ancestor-card-title">
+      <a href={withBase(href)}>{name}</a>
+    </h3>
+    <p class="ancestor-card-dates">{dates}</p>
+    {relationship && <p class="ancestor-card-relationship">{relationship}</p>}
+    <p class="ancestor-card-blurb">{blurb}</p>
+    <a href={withBase(href)} class="ancestor-card-link">
+      Read {pronoun} story <span aria-hidden="true">&rarr;</span>
+    </a>
+  </div>
+</article>

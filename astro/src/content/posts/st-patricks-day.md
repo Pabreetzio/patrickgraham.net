@@ -4,6 +4,23 @@ date: 2023-03-17
 tags: [Cox, Walsh, Irish]
 image: "/image/Margaret_Cox.jpg"
 caption: "Margaret Louise Cox Perkins, daughter of Henry Cox and Margaret Walsh Cox"
+relationship:
+  type: "direct"
+  title: "My Connection to Margaret Louise Cox Perkins"
+  subtitle: "Margaret Louise Cox Perkins (1897-1977) was my Great-Grandmother"
+  start:
+    name: "Margaret Louise \"Maggie\" Cox Perkins"
+    dates: "1897-1977"
+    relationship: "Great-Grandmother"
+  chain:
+    - name: "Margaret Louise Perkins"
+      dates: "1932-2013"
+    - name: "Patricia Ann Previc"
+      dates: "1955-"
+  end:
+    name: "Patrick Robert Graham"
+    dates: "1986-"
+    relationship: "Great-Grandson"
 ---
 
 Happy St. Patricks Day!

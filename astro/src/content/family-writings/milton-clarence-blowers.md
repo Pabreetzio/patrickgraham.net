@@ -4,6 +4,23 @@ date: 1947-03-16
 author: Eunice Elvira Palmer Blowers
 image: "/image/milton-clarence-blowers.jpg"
 tags: [Blowers, Palmer]
+relationship:
+  type: "direct"
+  title: "My Connection to Milton Clarence Blowers"
+  subtitle: "Milton Clarence Blowers (1891-1957) was my Great-Grandfather"
+  start:
+    name: "Milton Clarence Blowers"
+    dates: "1891-1957"
+    relationship: "Great-Grandfather"
+  chain:
+    - name: "Genevieve Louise Blowers"
+      dates: "1924-2014"
+    - name: "Robert Keith Graham"
+      dates: "1957-"
+  end:
+    name: "Patrick Robert Graham"
+    dates: "1986-"
+    relationship: "Great-Grandson"
 ---
 
 # MILTON CLARENCE BLOWERS 1891 -

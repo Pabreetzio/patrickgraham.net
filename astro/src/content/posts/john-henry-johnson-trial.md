@@ -4,6 +4,7 @@ date: 2023-05-01
 tags: [John Henry Johnson, Unique Uncles]
 image: "/image/on-trial-at-greenville.png"
 relationship:
+  type: "branching"
   title: "My Connection to John Henry Johnson"
   subtitle: "John Henry Johnson (1852-1936) was my 2nd Great-Granduncle"
   commonAncestor:

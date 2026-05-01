@@ -1,39 +1,4 @@
 ---
-/**
- * AncestorTree.astro
- * Renders a branching ancestor relationship diagram as inline SVG.
- *
- * Usage in PostLayout.astro or any .astro page:
- *
- *   import AncestorTree from '../components/AncestorTree.astro';
- *   <AncestorTree relationship={post.data.relationship} />
- *
- * Frontmatter shape (in your .md post):
- *
- *   relationship:
- *     title: "My Connection to John Henry Johnson"
- *     subtitle: "John Henry Johnson (1852-1936) was my 2nd Great-Granduncle"
- *     commonAncestor:
- *       name: "Aaron Noel Johnson"
- *       dates: "1814-1888"
- *     subject:
- *       name: "John Henry Johnson"
- *       dates: "1852-1936"
- *       relationship: "2nd Great-Granduncle"
- *     connection:
- *       label: "2nd Great-Grandnephew"
- *       chain:
- *         - name: "Warren Aaron Johnson"
- *           dates: "1869-1955"
- *         - name: "Mary Bertha \"Bert\" Johnson"
- *           dates: "1897-1985"
- *         - name: "Keith Burtram Graham"
- *           dates: "1929-1993"
- *         - name: "Robert Keith Graham"
- *           dates: "1957-"
- *         - name: "Patrick Robert Graham"
- */
-
 interface Person {
   name: string;
   dates?: string;
@@ -41,7 +6,18 @@ interface Person {
   relationship?: string;
 }
 
-interface RelationshipData {
+/*
+  Supported relationship shapes:
+
+  type: "branching" - a shared ancestor with two descendant branches,
+  useful for great-x uncles, cousins, and removed-cousin relationships.
+
+  type: "direct" - one centered ancestor-to-descendant line,
+  useful for parent, grandparent, and great-grandparent relationships.
+*/
+
+interface BranchingRelationship {
+  type?: 'branching';
   title: string;
   subtitle: string;
   commonAncestor: Person;
@@ -52,36 +28,60 @@ interface RelationshipData {
   };
 }
 
+interface DirectRelationship {
+  type: 'direct';
+  title: string;
+  subtitle: string;
+  start: Person;
+  chain: Person[];
+  end: Person;
+}
+
+type RelationshipData = BranchingRelationship | DirectRelationship;
+
 interface Props {
   relationship: RelationshipData;
 }
 
 const { relationship: data } = Astro.props;
+const isDirect = data.type === 'direct';
 
-// Layout constants
-const NW = 205;   // node width
-const NH = 90;    // node height
+const NW = 205;
+const NH = 90;
+const STEP = NH + 18;
 const SVG_W = 680;
+const CENTER_CX = 340;
+const SUBJECT_CX = 110;
+const CONNECTION_CX = 570;
+const ROOT_Y = 36;
+const ROOT_BOT = ROOT_Y + NH;
+const JCT_Y = ROOT_BOT + 26;
+const BR_Y = JCT_Y + 18;
+const DIRECT_Y = 36;
 
-const ROOT_CX   = 340;   // common ancestor - centered
-const SUB_CX    = 110;   // subject - left branch
-const CHAIN_CX  = 570;   // connection chain - right branch
-
-const ROOT_Y    = 36;    // extra top space for the "Common Ancestor" label above
-const ROOT_BOT  = ROOT_Y + NH;
-const JCT_Y     = ROOT_BOT + 26;  // bezier control point Y
-const BR_Y      = JCT_Y + 18;     // where branches arrive
-const STEP      = NH + 18;        // spacing between chain nodes
-
-const chainNodes = data.connection.chain.map((p, i) => ({ ...p, y: BR_Y + i * STEP }));
-const totalH = chainNodes[chainNodes.length - 1].y + NH + 32;
-
-// Helper: x for left edge of a node given its center
 const nx = (cx: number) => cx - NW / 2;
+const directData = isDirect ? data as DirectRelationship : undefined;
+const branchData = !isDirect ? data as BranchingRelationship : undefined;
 
-// Bezier curves from root to each branch
-const rootToSubject = `M ${ROOT_CX},${ROOT_BOT} C ${ROOT_CX},${JCT_Y} ${SUB_CX},${JCT_Y} ${SUB_CX},${BR_Y}`;
-const rootToChain   = `M ${ROOT_CX},${ROOT_BOT} C ${ROOT_CX},${JCT_Y} ${CHAIN_CX},${JCT_Y} ${CHAIN_CX},${BR_Y}`;
+const directNodes = isDirect
+  ? [directData!.start, ...directData!.chain, directData!.end].map((person, i) => ({ person, y: DIRECT_Y + i * STEP }))
+  : [];
+
+const branchNodes = !isDirect
+  ? branchData!.connection.chain.map((person, i) => ({ person, y: BR_Y + i * STEP }))
+  : [];
+
+const directTotalH = directNodes.length
+  ? directNodes[directNodes.length - 1].y + NH + 32
+  : 0;
+
+const branchingTotalH = branchNodes.length
+  ? branchNodes[branchNodes.length - 1].y + NH + 32
+  : 0;
+
+const totalH = isDirect ? directTotalH : branchingTotalH;
+const rootToSubject = `M ${CENTER_CX},${ROOT_BOT} C ${CENTER_CX},${JCT_Y} ${SUBJECT_CX},${JCT_Y} ${SUBJECT_CX},${BR_Y}`;
+const rootToChain = `M ${CENTER_CX},${ROOT_BOT} C ${CENTER_CX},${JCT_Y} ${CONNECTION_CX},${JCT_Y} ${CONNECTION_CX},${BR_Y}`;
 ---
 
 <div class="tree-section">
@@ -95,143 +95,175 @@ const rootToChain   = `M ${ROOT_CX},${ROOT_BOT} C ${ROOT_CX},${JCT_Y} ${CHAIN_CX
     aria-label={data.title}
     role="img"
   >
-    <!-- Junction dot at root bottom -->
-    <circle cx={ROOT_CX} cy={ROOT_BOT} r={3} fill="var(--color-border)" />
-
-    <!-- Curves from root to subject and to connection chain -->
-    <path d={rootToSubject} fill="none" stroke="var(--color-border)" stroke-width="1.5" />
-    <path d={rootToChain}   fill="none" stroke="var(--color-border)" stroke-width="1.5" />
-
-    <!-- Vertical connectors down the connection chain -->
-    {chainNodes.slice(0, -1).map((n, i) => (
-      <line
-        x1={CHAIN_CX} y1={n.y + NH}
-        x2={CHAIN_CX} y2={chainNodes[i + 1].y}
-        stroke="var(--color-border)" stroke-width="1.5"
-      />
-    ))}
-
-    <!-- Branch arrival dots -->
-    <circle cx={SUB_CX}   cy={BR_Y} r={2.5} fill="var(--color-gold)" opacity="0.75" />
-    <circle cx={CHAIN_CX} cy={BR_Y} r={2.5} fill="var(--color-gold)" opacity="0.75" />
-    {chainNodes.slice(1).map(n => (
-      <circle cx={CHAIN_CX} cy={n.y} r={2.2} fill="var(--color-border)" />
-    ))}
-
-    <!-- COMMON ANCESTOR (root) -->
-    <!-- Label ABOVE the node -->
-    <text
-      x={ROOT_CX} y={ROOT_Y - 10}
-      text-anchor="middle"
-      font-family="var(--font-sans)"
-      font-size="8.5"
-      letter-spacing="0.1em"
-      fill="var(--color-gold)"
-    >{data.commonAncestor.note ?? 'COMMON ANCESTOR'}</text>
-
-    <rect
-      x={nx(ROOT_CX)} y={ROOT_Y}
-      width={NW} height={NH} rx="2"
-      fill="rgba(0,0,0,0)"
-      stroke="var(--color-border)" stroke-width="1"
-    />
-    <rect
-      x={nx(ROOT_CX) + 4} y={ROOT_Y + 4}
-      width={NW - 8} height={NH - 8} rx="1"
-      fill="none"
-      stroke="var(--color-border)" stroke-width="0.45" opacity="0.45"
-    />
-    <foreignObject
-      x={nx(ROOT_CX) + 6} y={ROOT_Y + 5}
-      width={NW - 12} height={NH - 10}
-    >
-      <div xmlns="http://www.w3.org/1999/xhtml" class="tree-node-inner">
-        <span class="tree-node-name">{data.commonAncestor.name}</span>
-        {data.commonAncestor.dates && (
-          <span class="tree-node-dates">{data.commonAncestor.dates}</span>
-        )}
-      </div>
-    </foreignObject>
-
-    <!-- SUBJECT (left branch) -->
-    <rect
-      x={nx(SUB_CX)} y={BR_Y}
-      width={NW} height={NH} rx="2"
-      fill="rgba(154,122,22,0.07)"
-      stroke="var(--color-gold)" stroke-width="1.5"
-    />
-    <rect
-      x={nx(SUB_CX) + 4} y={BR_Y + 4}
-      width={NW - 8} height={NH - 8} rx="1"
-      fill="none"
-      stroke="var(--color-gold)" stroke-width="0.45" opacity="0.45"
-    />
-    <foreignObject
-      x={nx(SUB_CX) + 6} y={BR_Y + 5}
-      width={NW - 12} height={NH - 10}
-    >
-      <div xmlns="http://www.w3.org/1999/xhtml" class="tree-node-inner">
-        <span class="tree-node-name">{data.subject.name}</span>
-        {data.subject.dates && (
-          <span class="tree-node-dates">{data.subject.dates}</span>
-        )}
-      </div>
-    </foreignObject>
-    <!-- Relationship label BELOW subject -->
-    {data.subject.relationship && (
-      <text
-        x={SUB_CX} y={BR_Y + NH + 13}
-        text-anchor="middle"
-        font-family="var(--font-sans)"
-        font-size="8.5"
-        letter-spacing="0.1em"
-        fill="var(--color-gold)"
-      >{data.subject.relationship.toUpperCase()}</text>
-    )}
-
-    <!-- CONNECTION CHAIN (right branch) -->
-    {chainNodes.map((n, i) => {
-      const isEndpoint = i === chainNodes.length - 1;
-      return (
-        <>
-          <rect
-            x={nx(CHAIN_CX)} y={n.y}
-            width={NW} height={NH} rx="2"
-            fill={isEndpoint ? 'rgba(154,122,22,0.1)' : 'rgba(0,0,0,0)'}
-            stroke={isEndpoint ? 'var(--color-gold)' : 'var(--color-border)'}
-            stroke-width={isEndpoint ? 1.5 : 1}
+    {isDirect ? (
+      <>
+        {directNodes.slice(0, -1).map((n, i) => (
+          <line
+            x1={CENTER_CX} y1={n.y + NH}
+            x2={CENTER_CX} y2={directNodes[i + 1].y}
+            stroke="var(--color-border)" stroke-width="1.5"
           />
-          <rect
-            x={nx(CHAIN_CX) + 4} y={n.y + 4}
-            width={NW - 8} height={NH - 8} rx="1"
-            fill="none"
-            stroke={isEndpoint ? 'var(--color-gold)' : 'var(--color-border)'}
-            stroke-width="0.45" opacity="0.45"
+        ))}
+        {directNodes.slice(1).map(n => (
+          <circle cx={CENTER_CX} cy={n.y} r="2.2" fill="var(--color-border)" />
+        ))}
+        {directNodes.map((n, i) => {
+          const highlight = i === 0 || i === directNodes.length - 1;
+          const x = nx(CENTER_CX);
+          return (
+            <>
+              <rect
+                x={x} y={n.y}
+                width={NW} height={NH} rx="2"
+                fill={highlight ? 'rgba(154,122,22,0.1)' : 'rgba(0,0,0,0)'}
+                stroke={highlight ? 'var(--color-gold)' : 'var(--color-border)'}
+                stroke-width={highlight ? 1.5 : 1}
+              />
+              <rect
+                x={x + 4} y={n.y + 4}
+                width={NW - 8} height={NH - 8} rx="1"
+                fill="none"
+                stroke={highlight ? 'var(--color-gold)' : 'var(--color-border)'}
+                stroke-width="0.45" opacity="0.45"
+              />
+              <foreignObject x={x + 6} y={n.y + 5} width={NW - 12} height={NH - 10}>
+                <div xmlns="http://www.w3.org/1999/xhtml" class="tree-node-inner">
+                  <span class="tree-node-name">{n.person.name}</span>
+                  {n.person.dates && <span class="tree-node-dates">{n.person.dates}</span>}
+                </div>
+              </foreignObject>
+            </>
+          );
+        })}
+        {directData?.start.relationship && (
+          <text
+            x={CENTER_CX} y={DIRECT_Y - 10}
+            text-anchor="middle"
+            font-family="var(--font-sans)"
+            font-size="8.5"
+            letter-spacing="0.1em"
+            fill="var(--color-gold)"
+          >{directData.start.relationship.toUpperCase()}</text>
+        )}
+        {directData?.end.relationship && (
+          <text
+            x={CENTER_CX}
+            y={directNodes[directNodes.length - 1].y + NH + 13}
+            text-anchor="middle"
+            font-family="var(--font-sans)"
+            font-size="8.5"
+            letter-spacing="0.1em"
+            fill="var(--color-gold)"
+          >{directData.end.relationship.toUpperCase()}</text>
+        )}
+      </>
+    ) : (
+      <>
+        <circle cx={CENTER_CX} cy={ROOT_BOT} r="3" fill="var(--color-border)" />
+        <path d={rootToSubject} fill="none" stroke="var(--color-border)" stroke-width="1.5" />
+        <path d={rootToChain} fill="none" stroke="var(--color-border)" stroke-width="1.5" />
+
+        {branchNodes.slice(0, -1).map((n, i) => (
+          <line
+            x1={CONNECTION_CX} y1={n.y + NH}
+            x2={CONNECTION_CX} y2={branchNodes[i + 1].y}
+            stroke="var(--color-border)" stroke-width="1.5"
           />
-          <foreignObject
-            x={nx(CHAIN_CX) + 6} y={n.y + 5}
-            width={NW - 12} height={NH - 10}
-          >
-            <div xmlns="http://www.w3.org/1999/xhtml" class="tree-node-inner">
-              <span class="tree-node-name">{n.name}</span>
-              {n.dates && (
-                <span class="tree-node-dates">{n.dates}</span>
-              )}
-            </div>
-          </foreignObject>
-        </>
-      );
-    })}
-    {data.connection.label && (
-      <text
-        x={CHAIN_CX}
-        y={chainNodes[chainNodes.length - 1].y + NH + 13}
-        text-anchor="middle"
-        font-family="var(--font-sans)"
-        font-size="8.5"
-        letter-spacing="0.1em"
-        fill="var(--color-gold)"
-      >{data.connection.label.toUpperCase()}</text>
+        ))}
+
+        <circle cx={SUBJECT_CX} cy={BR_Y} r="2.5" fill="var(--color-gold)" opacity="0.75" />
+        <circle cx={CONNECTION_CX} cy={BR_Y} r="2.5" fill="var(--color-gold)" opacity="0.75" />
+        {branchNodes.slice(1).map(n => (
+          <circle cx={CONNECTION_CX} cy={n.y} r="2.2" fill="var(--color-border)" />
+        ))}
+
+        <text
+          x={CENTER_CX} y={ROOT_Y - 10}
+          text-anchor="middle"
+          font-family="var(--font-sans)"
+          font-size="8.5"
+          letter-spacing="0.1em"
+          fill="var(--color-gold)"
+        >{(branchData!.commonAncestor.note ?? 'Common Ancestor').toUpperCase()}</text>
+
+        {[{ person: branchData!.commonAncestor, x: nx(CENTER_CX), y: ROOT_Y, highlight: false },
+          { person: branchData!.subject, x: nx(SUBJECT_CX), y: BR_Y, highlight: true }].map(n => (
+          <>
+            <rect
+              x={n.x} y={n.y}
+              width={NW} height={NH} rx="2"
+              fill={n.highlight ? 'rgba(154,122,22,0.1)' : 'rgba(0,0,0,0)'}
+              stroke={n.highlight ? 'var(--color-gold)' : 'var(--color-border)'}
+              stroke-width={n.highlight ? 1.5 : 1}
+            />
+            <rect
+              x={n.x + 4} y={n.y + 4}
+              width={NW - 8} height={NH - 8} rx="1"
+              fill="none"
+              stroke={n.highlight ? 'var(--color-gold)' : 'var(--color-border)'}
+              stroke-width="0.45" opacity="0.45"
+            />
+            <foreignObject x={n.x + 6} y={n.y + 5} width={NW - 12} height={NH - 10}>
+              <div xmlns="http://www.w3.org/1999/xhtml" class="tree-node-inner">
+                <span class="tree-node-name">{n.person.name}</span>
+                {n.person.dates && <span class="tree-node-dates">{n.person.dates}</span>}
+              </div>
+            </foreignObject>
+          </>
+        ))}
+
+        {branchData!.subject.relationship && (
+          <text
+            x={SUBJECT_CX} y={BR_Y + NH + 13}
+            text-anchor="middle"
+            font-family="var(--font-sans)"
+            font-size="8.5"
+            letter-spacing="0.1em"
+            fill="var(--color-gold)"
+          >{branchData!.subject.relationship.toUpperCase()}</text>
+        )}
+
+        {branchNodes.map((n, i) => {
+          const highlight = i === branchNodes.length - 1;
+          const x = nx(CONNECTION_CX);
+          return (
+            <>
+              <rect
+                x={x} y={n.y}
+                width={NW} height={NH} rx="2"
+                fill={highlight ? 'rgba(154,122,22,0.1)' : 'rgba(0,0,0,0)'}
+                stroke={highlight ? 'var(--color-gold)' : 'var(--color-border)'}
+                stroke-width={highlight ? 1.5 : 1}
+              />
+              <rect
+                x={x + 4} y={n.y + 4}
+                width={NW - 8} height={NH - 8} rx="1"
+                fill="none"
+                stroke={highlight ? 'var(--color-gold)' : 'var(--color-border)'}
+                stroke-width="0.45" opacity="0.45"
+              />
+              <foreignObject x={x + 6} y={n.y + 5} width={NW - 12} height={NH - 10}>
+                <div xmlns="http://www.w3.org/1999/xhtml" class="tree-node-inner">
+                  <span class="tree-node-name">{n.person.name}</span>
+                  {n.person.dates && <span class="tree-node-dates">{n.person.dates}</span>}
+                </div>
+              </foreignObject>
+            </>
+          );
+        })}
+
+        {branchData!.connection.label && (
+          <text
+            x={CONNECTION_CX}
+            y={branchNodes[branchNodes.length - 1].y + NH + 13}
+            text-anchor="middle"
+            font-family="var(--font-sans)"
+            font-size="8.5"
+            letter-spacing="0.1em"
+            fill="var(--color-gold)"
+          >{branchData!.connection.label.toUpperCase()}</text>
+        )}
+      </>
     )}
   </svg>
 </div>
@@ -262,7 +294,6 @@ const rootToChain   = `M ${ROOT_CX},${ROOT_BOT} C ${ROOT_CX},${JCT_Y} ${CHAIN_CX
     text-align: center;
     margin-bottom: 1.5rem;
   }
-  /* These styles apply inside SVG <foreignObject> */
   .tree-node-inner {
     height: 100%;
     display: flex;

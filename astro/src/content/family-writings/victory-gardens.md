@@ -4,6 +4,25 @@ date: 2023-04-03
 tags: [Previc, Luketich]
 image: "/image/potato-beetle.jpg"
 author: Edward Previc
+relationship:
+  type: "direct"
+  title: "My Connection to Anton Luketich"
+  subtitle: "Anton Luketich (1883-1968) was my Great-Great-Grandfather"
+  start:
+    name: "Anton Luketich"
+    dates: "1883-1968"
+    relationship: "Great-Great-Grandfather"
+  chain:
+    - name: "Daniella \"Della\" Luketich"
+      dates: "1907-1999"
+    - name: "Edward Paul Previc"
+      dates: "1931-"
+    - name: "Patricia Ann Previc"
+      dates: "1955-"
+  end:
+    name: "Patrick Robert Graham"
+    dates: "1986-"
+    relationship: "Great-Great-Grandson"
 ---
 
 by Edward Previc

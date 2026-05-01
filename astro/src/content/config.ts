@@ -7,7 +7,8 @@ const personSchema = z.object({
   relationship: z.string().optional(),
 });
 
-const relationshipSchema = z.object({
+const branchingRelationshipSchema = z.object({
+  type: z.literal('branching').default('branching'),
   title: z.string(),
   subtitle: z.string(),
   commonAncestor: personSchema,
@@ -16,7 +17,21 @@ const relationshipSchema = z.object({
     label: z.string().optional(),
     chain: z.array(personSchema).min(1),
   }),
-}).optional();
+});
+
+const directRelationshipSchema = z.object({
+  type: z.literal('direct'),
+  title: z.string(),
+  subtitle: z.string(),
+  start: personSchema,
+  chain: z.array(personSchema).default([]),
+  end: personSchema,
+});
+
+const relationshipSchema = z.discriminatedUnion('type', [
+  branchingRelationshipSchema,
+  directRelationshipSchema,
+]).optional();
 
 const postSchema = z.object({
   title: z.string(),

@@ -1,6 +1,0 @@
-[submodule "themes/hugo-chronicles"]
-	path = hugo/themes/hugo-chronicles
-	url = git@github.com:Pabreetzio/hugo-chronicles.git
-[submodule "themes/ramium"]
-	path = hugo/themes/ramium
-	url = https://github.com/pabreetzio/ramium

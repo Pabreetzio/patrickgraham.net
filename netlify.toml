@@ -1,5 +1,4 @@
-# Netlify config — currently deploying Astro (migrating from Hugo)
-# Hugo build is preserved in /hugo/ subfolder for reference
+# Netlify config for the Astro site
 
 [build]
   base = "astro"

@@ -8,35 +8,37 @@ Project context for Claude Code sessions. Keep this updated as the project evolv
 **URL:** https://patrickgraham.net
 **Tagline:** Unraveling Family History Through Technology and Expertise
 
-This repo holds both a legacy Hugo site and the active Astro site side by side during migration.
+This repo now deploys the Astro site only. The old Hugo site was removed from the working tree after migration and remains available in Git history.
 
 ## Repo Structure
 
-```
+```text
 patrickgraham.net/
-├── astro/          ← ACTIVE — Astro site (deploy target)
-├── hugo/           ← LEGACY — original Hugo site (kept for reference)
-├── CLAUDE.md       ← this file
-├── netlify.toml    ← Netlify config (builds from astro/)
-└── .gitmodules     ← Hugo theme submodules (hugo/themes/ramium, hugo/themes/hugo-chronicles)
+├── astro/          # active Astro site and Netlify build base
+├── cypress/        # browser smoke tests
+├── CLAUDE.md       # this file
+├── netlify.toml    # Netlify config
+└── package.json    # root helper scripts
 ```
 
 ## Astro Site (`astro/`)
 
 ### Tech Stack
 - **Framework:** Astro 5.x (static output)
-- **Styling:** Plain CSS in `src/styles/global.css` — no CSS framework
-- **Content:** Astro Content Collections (markdown)
+- **Styling:** Plain CSS in `src/styles/global.css`
+- **Content:** Astro Content Collections (Markdown)
 - **Deploy:** Netlify (`base = "astro"`, `publish = "dist"`)
 
 ### Key Commands
 ```bash
 cd astro
-npm install       # install deps
-npm run dev       # dev server at localhost:4310
-npm run build     # production build to astro/dist/
-npm run preview   # preview the build
+npm install
+npm run dev
+npm run build
+npm run preview
 ```
+
+The root `npm run dev` command proxies to `npm --prefix astro run dev`.
 
 ### Content Collections (`astro/src/content/`)
 
@@ -46,19 +48,20 @@ npm run preview   # preview the build
 | `family-writings` | `src/content/family-writings/` | Writings authored by family members |
 | `transcriptions` | `src/content/transcriptions/` | Transcribed historical documents |
 
-**Frontmatter schema** (defined in `src/content/config.ts`):
+Frontmatter schema is defined in `src/content/config.ts`:
+
 ```yaml
-title: string           # required
-date: date              # required
-tags: string[]          # default []
-image: string           # optional — path like /image/foo.jpg
-caption: string         # optional — image caption
-author: string          # optional — for guest/family authors
-draft: boolean          # default false
+title: string
+date: date
+tags: string[]
+image: string
+caption: string
+author: string
+draft: boolean
 ```
 
 ### Pages
-- `/` — home (recent posts + family writings preview)
+- `/` — home
 - `/posts/` — all posts index
 - `/posts/[slug]/` — individual post
 - `/family-writings/` — family writings index
@@ -71,29 +74,6 @@ draft: boolean          # default false
 ### Images
 Images live in `astro/public/image/` and are referenced in frontmatter as `/image/filename.ext`.
 
-Current images:
-- `Anton_Luketich.png`
-- `Margaret_Cox.jpg`
-- `on-trial-at-greenville.png`
-- `potato-beetle.jpg`
-
-### Layouts
-- `BaseLayout.astro` — full page shell (head, nav, footer)
-- `PostLayout.astro` — wraps BaseLayout, adds post header (title, date, tags, image)
-
-### Design
-- Serif typography (Georgia), warm earth tones (`--color-accent: #7b4f2e`)
-- Max content width: 720px
-- No JavaScript framework — pure Astro static output
-
-## Hugo Site (`hugo/`)
-
-Original Hugo site — **do not actively develop**, keep for reference during migration.
-
-- Theme: `ramium` (git submodule at `hugo/themes/ramium`)
-- Config: `hugo/config.toml`
-- Content mirrors what's now in `astro/src/content/`
-
 ## Content Overview
 
 | Title | Collection | Date | Tags |
@@ -104,21 +84,8 @@ Original Hugo site — **do not actively develop**, keep for reference during mi
 | Victory Gardens, Potato Bugs & Tootsie Rolls | family-writings | 2023-04-03 | Previc, Luketich |
 | On Trial at Greenville | transcriptions | 1905-02-14 | John Henry Johnson |
 
-## Migration Status
-
-- [x] Hugo → `/hugo/` subfolder
-- [x] Astro scaffolded in `/astro/`
-- [x] All content ported to Astro content collections
-- [x] Images copied to `astro/public/image/`
-- [x] All pages & layouts created
-- [x] Netlify config updated to build Astro
-- [ ] Custom domain / DNS (verify after deploy)
-- [ ] Remove Hugo submodule once Astro is live and stable
-- [ ] Add RSS feed (`@astrojs/rss`)
-- [ ] Add sitemap (`@astrojs/sitemap`)
-
 ## Notes
 
-- Tag URLs are lowercased and space-to-hyphen slugified (e.g., "John Henry Johnson" → `/tags/john-henry-johnson/`)
-- The `transcriptions` collection isn't in the main nav — linked from posts that reference them
-- `astro/src/content/config.ts` defines Zod schemas for all collections
+- Tag URLs are lowercased and space-to-hyphen slugified.
+- The `transcriptions` collection is linked from posts but is not in the main nav.
+- Add RSS (`@astrojs/rss`) and sitemap (`@astrojs/sitemap`) later if needed.

@@ -1,4 +1,6 @@
 {
+  "name": "patrickgraham-net",
+  "private": true,
   "scripts": {
     "dev": "npm --prefix astro run dev"
   },

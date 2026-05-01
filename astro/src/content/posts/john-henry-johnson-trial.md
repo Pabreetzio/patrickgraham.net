@@ -3,6 +3,29 @@ title: John Henry Johnson Trial
 date: 2023-05-01
 tags: [John Henry Johnson, Unique Uncles]
 image: "/image/on-trial-at-greenville.png"
+relationship:
+  title: "My Connection to John Henry Johnson"
+  subtitle: "John Henry Johnson (1852-1936) was my 2nd Great-Granduncle"
+  commonAncestor:
+    name: "Aaron Noel Johnson"
+    dates: "1814-1888"
+    note: "Common Ancestor"
+  subject:
+    name: "John Henry Johnson"
+    dates: "1852-1936"
+    relationship: "2nd Great-Granduncle"
+  connection:
+    label: "2nd Great-Grandnephew"
+    chain:
+      - name: "Warren Aaron Johnson"
+        dates: "1869-1955"
+      - name: "Mary Bertha \"Bert\" Johnson"
+        dates: "1897-1985"
+      - name: "Keith Burtram Graham"
+        dates: "1929-1993"
+      - name: "Robert Keith Graham"
+        dates: "1957-"
+      - name: "Patrick Robert Graham"
 ---
 
 # Divine Delusion and Deadly Devotion: The Troubling Trial of John Henry Johnson and His Daughters
@@ -38,29 +61,6 @@ During the trial, the tension in the courtroom was palpable as Johnson's defense
 Johnson, a physically imposing figure with a fiery gaze, could no longer contain his frustration. Balancing on his one sound leg, with his other foot maimed and barely touching the floor, he sprang up in protest. He was persuaded to sit back down, but his anger continued to simmer. The judge ruled that the case should be postponed. Unable to remain seated, Johnson rose once more, passionately protesting the continuance. Addressing the court with determination, Johnson gestured to his own two attorneys as he declared “If you insist on a continuance I insist that you make these two men who are responsible for it take my place in jail and set me at liberty.”
 
  This time, the courtroom fell into a heavy, painful silence as his outburst echoed through the chamber. Despite Johnson's multiple impassioned protests, the ruling stood. The decision further prolonged the ordeal for Johnson and his daughters, who had already spent months in jail awaiting their trial.
-
-## My relationship to John Henry Johnson
-John Henry Johnson 1852-1936 was my 2nd Great-Granduncle.
-The connection goes from:
-<div style="text-align: center">
-<span>Aaron Noel Johnson 1814-1888</span><br/>
-<span>Father of John Henry Johnson</span><br/>
-<span>⬇️</span><br/>
-<span>Warren Aaron Johnson 1869-1955</span><br/>
-<span>Son of Aaron Noel Johnson</span><br/>
-<span>⬇️</span><br/>
-<span>Mary Bertha "Bert" Johnson 1897-1985</span><br/>
-<span>Daughter of Warren Aaron Johnson</span><br/>
-<span>⬇️</span><br/>
-<span>Keith Burtram Graham 1929-1993</span><br/>
-<span>Son of Mary Bertha "Bert" Johnson</span><br/>
-<span>⬇️</span><br/>
-<span>Robert Keith Graham 1957-</span><br/>
-<span>Son of Keith Burtram Graham</span><br/>
-<span>⬇️</span><br/>
-<span>Patrick Robert Graham</span><br/>
-<span>I am the son of Robert Keith Graham</span><br/>
-</div>
 
 ## Links
 - [Transcription of Newspaper Article](../../transcriptions/on-trial-at-greenville/)  

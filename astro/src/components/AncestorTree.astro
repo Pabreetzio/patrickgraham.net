@@ -1,0 +1,292 @@
+---
+/**
+ * AncestorTree.astro
+ * Renders a branching ancestor relationship diagram as inline SVG.
+ *
+ * Usage in PostLayout.astro or any .astro page:
+ *
+ *   import AncestorTree from '../components/AncestorTree.astro';
+ *   <AncestorTree relationship={post.data.relationship} />
+ *
+ * Frontmatter shape (in your .md post):
+ *
+ *   relationship:
+ *     title: "My Connection to John Henry Johnson"
+ *     subtitle: "John Henry Johnson (1852-1936) was my 2nd Great-Granduncle"
+ *     commonAncestor:
+ *       name: "Aaron Noel Johnson"
+ *       dates: "1814-1888"
+ *     subject:
+ *       name: "John Henry Johnson"
+ *       dates: "1852-1936"
+ *       relationship: "2nd Great-Granduncle"
+ *     connection:
+ *       label: "2nd Great-Grandnephew"
+ *       chain:
+ *         - name: "Warren Aaron Johnson"
+ *           dates: "1869-1955"
+ *         - name: "Mary Bertha \"Bert\" Johnson"
+ *           dates: "1897-1985"
+ *         - name: "Keith Burtram Graham"
+ *           dates: "1929-1993"
+ *         - name: "Robert Keith Graham"
+ *           dates: "1957-"
+ *         - name: "Patrick Robert Graham"
+ */
+
+interface Person {
+  name: string;
+  dates?: string;
+  note?: string;
+  relationship?: string;
+}
+
+interface RelationshipData {
+  title: string;
+  subtitle: string;
+  commonAncestor: Person;
+  subject: Person;
+  connection: {
+    label?: string;
+    chain: Person[];
+  };
+}
+
+interface Props {
+  relationship: RelationshipData;
+}
+
+const { relationship: data } = Astro.props;
+
+// Layout constants
+const NW = 205;   // node width
+const NH = 90;    // node height
+const SVG_W = 680;
+
+const ROOT_CX   = 340;   // common ancestor - centered
+const SUB_CX    = 110;   // subject - left branch
+const CHAIN_CX  = 570;   // connection chain - right branch
+
+const ROOT_Y    = 36;    // extra top space for the "Common Ancestor" label above
+const ROOT_BOT  = ROOT_Y + NH;
+const JCT_Y     = ROOT_BOT + 26;  // bezier control point Y
+const BR_Y      = JCT_Y + 18;     // where branches arrive
+const STEP      = NH + 18;        // spacing between chain nodes
+
+const chainNodes = data.connection.chain.map((p, i) => ({ ...p, y: BR_Y + i * STEP }));
+const totalH = chainNodes[chainNodes.length - 1].y + NH + 32;
+
+// Helper: x for left edge of a node given its center
+const nx = (cx: number) => cx - NW / 2;
+
+// Bezier curves from root to each branch
+const rootToSubject = `M ${ROOT_CX},${ROOT_BOT} C ${ROOT_CX},${JCT_Y} ${SUB_CX},${JCT_Y} ${SUB_CX},${BR_Y}`;
+const rootToChain   = `M ${ROOT_CX},${ROOT_BOT} C ${ROOT_CX},${JCT_Y} ${CHAIN_CX},${JCT_Y} ${CHAIN_CX},${BR_Y}`;
+---
+
+<div class="tree-section">
+  <div class="tree-section-title">{data.title}</div>
+  <div class="tree-section-sub">{data.subtitle}</div>
+
+  <svg
+    width="100%"
+    viewBox={`0 0 ${SVG_W} ${totalH}`}
+    style="overflow: visible; display: block;"
+    aria-label={data.title}
+    role="img"
+  >
+    <!-- Junction dot at root bottom -->
+    <circle cx={ROOT_CX} cy={ROOT_BOT} r={3} fill="var(--color-border)" />
+
+    <!-- Curves from root to subject and to connection chain -->
+    <path d={rootToSubject} fill="none" stroke="var(--color-border)" stroke-width="1.5" />
+    <path d={rootToChain}   fill="none" stroke="var(--color-border)" stroke-width="1.5" />
+
+    <!-- Vertical connectors down the connection chain -->
+    {chainNodes.slice(0, -1).map((n, i) => (
+      <line
+        x1={CHAIN_CX} y1={n.y + NH}
+        x2={CHAIN_CX} y2={chainNodes[i + 1].y}
+        stroke="var(--color-border)" stroke-width="1.5"
+      />
+    ))}
+
+    <!-- Branch arrival dots -->
+    <circle cx={SUB_CX}   cy={BR_Y} r={2.5} fill="var(--color-gold)" opacity="0.75" />
+    <circle cx={CHAIN_CX} cy={BR_Y} r={2.5} fill="var(--color-gold)" opacity="0.75" />
+    {chainNodes.slice(1).map(n => (
+      <circle cx={CHAIN_CX} cy={n.y} r={2.2} fill="var(--color-border)" />
+    ))}
+
+    <!-- COMMON ANCESTOR (root) -->
+    <!-- Label ABOVE the node -->
+    <text
+      x={ROOT_CX} y={ROOT_Y - 10}
+      text-anchor="middle"
+      font-family="var(--font-sans)"
+      font-size="8.5"
+      letter-spacing="0.1em"
+      fill="var(--color-gold)"
+    >{data.commonAncestor.note ?? 'COMMON ANCESTOR'}</text>
+
+    <rect
+      x={nx(ROOT_CX)} y={ROOT_Y}
+      width={NW} height={NH} rx="2"
+      fill="rgba(0,0,0,0)"
+      stroke="var(--color-border)" stroke-width="1"
+    />
+    <rect
+      x={nx(ROOT_CX) + 4} y={ROOT_Y + 4}
+      width={NW - 8} height={NH - 8} rx="1"
+      fill="none"
+      stroke="var(--color-border)" stroke-width="0.45" opacity="0.45"
+    />
+    <foreignObject
+      x={nx(ROOT_CX) + 6} y={ROOT_Y + 5}
+      width={NW - 12} height={NH - 10}
+    >
+      <div xmlns="http://www.w3.org/1999/xhtml" class="tree-node-inner">
+        <span class="tree-node-name">{data.commonAncestor.name}</span>
+        {data.commonAncestor.dates && (
+          <span class="tree-node-dates">{data.commonAncestor.dates}</span>
+        )}
+      </div>
+    </foreignObject>
+
+    <!-- SUBJECT (left branch) -->
+    <rect
+      x={nx(SUB_CX)} y={BR_Y}
+      width={NW} height={NH} rx="2"
+      fill="rgba(154,122,22,0.07)"
+      stroke="var(--color-gold)" stroke-width="1.5"
+    />
+    <rect
+      x={nx(SUB_CX) + 4} y={BR_Y + 4}
+      width={NW - 8} height={NH - 8} rx="1"
+      fill="none"
+      stroke="var(--color-gold)" stroke-width="0.45" opacity="0.45"
+    />
+    <foreignObject
+      x={nx(SUB_CX) + 6} y={BR_Y + 5}
+      width={NW - 12} height={NH - 10}
+    >
+      <div xmlns="http://www.w3.org/1999/xhtml" class="tree-node-inner">
+        <span class="tree-node-name">{data.subject.name}</span>
+        {data.subject.dates && (
+          <span class="tree-node-dates">{data.subject.dates}</span>
+        )}
+      </div>
+    </foreignObject>
+    <!-- Relationship label BELOW subject -->
+    {data.subject.relationship && (
+      <text
+        x={SUB_CX} y={BR_Y + NH + 13}
+        text-anchor="middle"
+        font-family="var(--font-sans)"
+        font-size="8.5"
+        letter-spacing="0.1em"
+        fill="var(--color-gold)"
+      >{data.subject.relationship.toUpperCase()}</text>
+    )}
+
+    <!-- CONNECTION CHAIN (right branch) -->
+    {chainNodes.map((n, i) => {
+      const isEndpoint = i === chainNodes.length - 1;
+      return (
+        <>
+          <rect
+            x={nx(CHAIN_CX)} y={n.y}
+            width={NW} height={NH} rx="2"
+            fill={isEndpoint ? 'rgba(154,122,22,0.1)' : 'rgba(0,0,0,0)'}
+            stroke={isEndpoint ? 'var(--color-gold)' : 'var(--color-border)'}
+            stroke-width={isEndpoint ? 1.5 : 1}
+          />
+          <rect
+            x={nx(CHAIN_CX) + 4} y={n.y + 4}
+            width={NW - 8} height={NH - 8} rx="1"
+            fill="none"
+            stroke={isEndpoint ? 'var(--color-gold)' : 'var(--color-border)'}
+            stroke-width="0.45" opacity="0.45"
+          />
+          <foreignObject
+            x={nx(CHAIN_CX) + 6} y={n.y + 5}
+            width={NW - 12} height={NH - 10}
+          >
+            <div xmlns="http://www.w3.org/1999/xhtml" class="tree-node-inner">
+              <span class="tree-node-name">{n.name}</span>
+              {n.dates && (
+                <span class="tree-node-dates">{n.dates}</span>
+              )}
+            </div>
+          </foreignObject>
+        </>
+      );
+    })}
+    {data.connection.label && (
+      <text
+        x={CHAIN_CX}
+        y={chainNodes[chainNodes.length - 1].y + NH + 13}
+        text-anchor="middle"
+        font-family="var(--font-sans)"
+        font-size="8.5"
+        letter-spacing="0.1em"
+        fill="var(--color-gold)"
+      >{data.connection.label.toUpperCase()}</text>
+    )}
+  </svg>
+</div>
+
+<style>
+  .tree-section {
+    margin: 2.5rem 0;
+    padding: 1.5rem 1.5rem 1.75rem;
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    box-shadow:
+      inset 0 0 0 4px var(--color-bg),
+      inset 0 0 0 5px var(--color-border-light);
+  }
+  .tree-section-title {
+    font-family: var(--font-display);
+    font-size: 1.1rem;
+    font-weight: 700;
+    text-align: center;
+    color: var(--color-text);
+    margin-bottom: 0.2rem;
+  }
+  .tree-section-sub {
+    font-family: var(--font-display);
+    font-style: italic;
+    font-size: 0.88rem;
+    color: var(--color-text-muted);
+    text-align: center;
+    margin-bottom: 1.5rem;
+  }
+  /* These styles apply inside SVG <foreignObject> */
+  .tree-node-inner {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+  }
+  .tree-node-name {
+    font-size: 14px;
+    font-weight: 600;
+    text-align: center;
+    line-height: 1.25;
+    font-family: var(--font-display);
+    color: var(--color-text);
+    display: block;
+  }
+  .tree-node-dates {
+    font-size: 11px;
+    margin-top: 3px;
+    font-family: var(--font-serif);
+    font-style: italic;
+    color: var(--color-text-muted);
+    display: block;
+    text-align: center;
+  }
+</style>

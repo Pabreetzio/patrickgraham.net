@@ -1,0 +1,62 @@
+---
+import '../styles/global.css';
+import { withBase } from '../lib/url';
+
+interface Props {
+  title: string;
+  description?: string;
+}
+
+const { title, description = "Developing Legacy — Patrick Graham's Genealogy Blog" } = Astro.props;
+const siteTitle = "Developing Legacy";
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content={description} />
+    <link rel="icon" type="image/svg+xml" href={withBase('/favicon.svg')} />
+    <link rel="icon" href={withBase('/favicon.ico')} />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,700&display=swap" rel="stylesheet" />
+    <title>{title === siteTitle ? title : `${title} — ${siteTitle}`}</title>
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="site-header-inner">
+        <a href={withBase('/')} class="site-title">{siteTitle}</a>
+        <nav>
+          <ul class="site-nav">
+            <li><a href={withBase('/')}>Home</a></li>
+            <li><a href={withBase('/posts/')}>Posts</a></li>
+            <li><a href={withBase('/family-writings/')}>Authored by Family</a></li>
+            <li><a href={withBase('/tags/')}>Tags</a></li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <div class="ornament-divider" aria-hidden="true">
+      <span class="ornament-glyph">❧</span>
+      <span class="ornament-glyph">✦</span>
+      <span class="ornament-glyph">❧</span>
+    </div>
+
+    <main>
+      <slot />
+    </main>
+
+    <div class="ornament-divider ornament-divider--footer" aria-hidden="true">
+      <span class="ornament-glyph">❧</span>
+      <span class="ornament-glyph">✦</span>
+      <span class="ornament-glyph">❧</span>
+    </div>
+
+    <footer class="site-footer">
+      <p>&copy; {new Date().getFullYear()} Patrick Graham &middot; Developing Legacy</p>
+    </footer>
+  </body>
+</html>

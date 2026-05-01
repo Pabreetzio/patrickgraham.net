@@ -1,0 +1,482 @@
+/* ─────────────────────────────────────────────────
+   Developing Legacy — Aged Leatherbound Book Theme
+   ─────────────────────────────────────────────────
+   Palette: dark leather header, parchment body,
+   gold accents. Playfair Display for display text.
+   ───────────────────────────────────────────────── */
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  /* Parchment & ink */
+  --color-bg:           #f0e6c8;
+  --color-surface:      #f8f2de;
+  --color-text:         #1c1108;
+  --color-text-muted:   #5a3e22;
+
+  /* Gold */
+  --color-gold:         #b8860b;
+  --color-gold-bright:  #d4a843;
+  --color-gold-pale:    #e8d490;
+  --color-gold-dim:     rgba(184,134,11,0.35);
+
+  /* Leather (header) */
+  --color-leather:      #150a02;
+  --color-leather-mid:  #2a1206;
+
+  /* Borders */
+  --color-border:       #c4a070;
+  --color-border-light: #ddc98a;
+
+  --font-display: 'Playfair Display', 'Georgia', serif;
+  --font-serif:   'Georgia', 'Times New Roman', serif;
+  --font-sans:    system-ui, -apple-system, sans-serif;
+  --max-width:    720px;
+}
+
+/* ── BASE ──────────────────────────────────────── */
+
+body {
+  background-color: var(--color-bg);
+  /* Subtle edge vignette gives parchment depth */
+  background-image: radial-gradient(
+    ellipse at 50% 0%,
+    transparent 60%,
+    rgba(0,0,0,0.06) 100%
+  );
+  color: var(--color-text);
+  font-family: var(--font-serif);
+  font-size: 1.0625rem;
+  line-height: 1.8;
+  min-height: 100vh;
+}
+
+a {
+  color: var(--color-gold);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-color: var(--color-gold-dim);
+  transition: color 0.15s, text-decoration-color 0.15s;
+}
+a:hover {
+  color: var(--color-gold-bright);
+  text-decoration-color: var(--color-gold-bright);
+}
+
+/* ── SITE HEADER ───────────────────────────────── */
+
+.site-header {
+  background-color: var(--color-leather);
+
+  /*
+    Tooled leather diamond-grid pattern.
+    Each 40x40 tile: diamond outline + center dot
+    + quarter-dots at corners (which merge across
+    tiles into full intersection dots).
+  */
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40'%3E%3Cpath d='M20 3 L37 20 L20 37 L3 20 Z' fill='none' stroke='%23d4a843' stroke-width='0.7' opacity='0.22'/%3E%3Ccircle cx='20' cy='20' r='1.6' fill='%23d4a843' opacity='0.22'/%3E%3Ccircle cx='0' cy='0' r='1.6' fill='%23d4a843' opacity='0.22'/%3E%3Ccircle cx='40' cy='0' r='1.6' fill='%23d4a843' opacity='0.22'/%3E%3Ccircle cx='0' cy='40' r='1.6' fill='%23d4a843' opacity='0.22'/%3E%3Ccircle cx='40' cy='40' r='1.6' fill='%23d4a843' opacity='0.22'/%3E%3C/svg%3E");
+
+  /* Three-part bottom border: bright gold line, a gap, then dimmer line */
+  box-shadow:
+    0 1px 0 var(--color-gold-bright),
+    0 4px 0 var(--color-leather-mid),
+    0 5px 0 var(--color-gold),
+    0 8px 18px rgba(0,0,0,0.55);
+
+  padding: 1.5rem 1.5rem 1.4rem;
+}
+
+.site-header-inner {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.site-title {
+  font-family: var(--font-display);
+  font-size: 1.8rem;
+  font-weight: 700;
+  font-style: italic;
+  letter-spacing: 0.02em;
+  text-decoration: none;
+  color: var(--color-gold-bright);
+  text-shadow:
+    0 1px 3px rgba(0,0,0,0.6),
+    0 0 20px rgba(212,168,67,0.2);
+}
+.site-title:hover {
+  color: var(--color-gold-pale);
+  text-decoration: none;
+}
+
+.site-nav {
+  display: flex;
+  gap: 1.5rem;
+  list-style: none;
+  font-family: var(--font-sans);
+  font-size: 0.78rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+.site-nav a {
+  color: rgba(232,212,138,0.7);
+  text-decoration: none;
+}
+.site-nav a:hover {
+  color: var(--color-gold-pale);
+  text-decoration: none;
+}
+
+/* ── ORNAMENTAL DIVIDER ────────────────────────── */
+
+.ornament-divider {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 1.25rem 1.5rem 0.5rem;
+  color: var(--color-gold);
+}
+.ornament-divider--footer {
+  padding: 0.5rem 1.5rem 1rem;
+}
+.ornament-divider::before,
+.ornament-divider::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+}
+.ornament-divider::before {
+  background: linear-gradient(to right, transparent, var(--color-border));
+}
+.ornament-divider::after {
+  background: linear-gradient(to left, transparent, var(--color-border));
+}
+.ornament-glyph {
+  font-size: 0.85rem;
+  line-height: 1;
+  opacity: 0.8;
+}
+
+/* ── MAIN CONTENT COLUMN ───────────────────────── */
+
+main {
+  max-width: var(--max-width);
+  margin: 0.5rem auto 0;
+  padding: 0.5rem 1.75rem 2.5rem;
+
+  /* Double-rule side borders, like a printed book page */
+  border-left:  1px solid var(--color-border-light);
+  border-right: 1px solid var(--color-border-light);
+  outline: 1px solid var(--color-gold-dim);
+  outline-offset: 6px;
+}
+
+/* ── FOOTER ────────────────────────────────────── */
+
+.site-footer {
+  max-width: var(--max-width);
+  margin: 0 auto 2.5rem;
+  padding: 1rem 1.5rem;
+  text-align: center;
+  font-family: var(--font-sans);
+  font-size: 0.78rem;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+  border-top: 1px solid var(--color-border-light);
+}
+
+/* ── POST LIST ─────────────────────────────────── */
+
+.post-list {
+  list-style: none;
+}
+.post-list-item {
+  padding: 1.5rem 0;
+  border-bottom: 1px solid var(--color-border-light);
+  position: relative;
+}
+.post-list-item:first-child {
+  padding-top: 0.25rem;
+}
+
+/* Gold left-edge accent bar on hover */
+.post-list-item::before {
+  content: '';
+  position: absolute;
+  left: -1.75rem;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: var(--color-gold);
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+.post-list-item:hover::before {
+  opacity: 1;
+}
+
+.post-list-title {
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  font-weight: 600;
+  margin-bottom: 0.3rem;
+}
+.post-list-title a {
+  text-decoration: none;
+  color: var(--color-text);
+}
+.post-list-title a:hover {
+  color: var(--color-gold);
+}
+
+.post-meta {
+  font-family: var(--font-sans);
+  font-size: 0.82rem;
+  letter-spacing: 0.04em;
+  color: var(--color-text-muted);
+  margin-bottom: 0.5rem;
+}
+
+/* ── TAGS ──────────────────────────────────────── */
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-top: 0.5rem;
+}
+.tag {
+  font-family: var(--font-sans);
+  font-size: 0.73rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  border: 1px solid var(--color-border);
+  color: var(--color-text-muted);
+  padding: 0.1rem 0.6rem;
+  border-radius: 1px;
+  text-decoration: none;
+  transition: background 0.15s, color 0.15s, border-color 0.15s;
+}
+.tag:hover {
+  background: var(--color-gold);
+  border-color: var(--color-gold);
+  color: var(--color-leather);
+  text-decoration: none;
+}
+
+/* ── SECTION HEADERS ───────────────────────────── */
+
+.section-header {
+  margin-bottom: 1.75rem;
+}
+.section-header h1,
+.section-header h2 {
+  font-family: var(--font-display);
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: var(--color-text);
+  padding-bottom: 0.5rem;
+  border-bottom: 2px solid var(--color-border);
+  position: relative;
+}
+/* Gold diamond centered below the rule */
+.section-header h1::after,
+.section-header h2::after {
+  content: '✦';
+  position: absolute;
+  bottom: -0.65rem;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 0.65rem;
+  color: var(--color-gold);
+  background: var(--color-bg);
+  padding: 0 0.5rem;
+}
+
+/* ── HOME INTRO ────────────────────────────────── */
+
+.home-intro {
+  border: 1px solid var(--color-border);
+  border-radius: 1px;
+  padding: 1.5rem 1.75rem;
+  margin-bottom: 2.75rem;
+  font-size: 1rem;
+  line-height: 1.85;
+  background: var(--color-surface);
+  /* Inset double-rule frame effect */
+  box-shadow:
+    inset 0 0 0 4px var(--color-bg),
+    inset 0 0 0 5px var(--color-border-light);
+}
+.home-intro p:last-child {
+  margin-bottom: 0;
+}
+
+/* ── POST HEADER ───────────────────────────────── */
+
+.post-header {
+  margin-bottom: 2.25rem;
+}
+
+/* Decorative gradient rule above and below post title */
+.post-header-rule {
+  height: 1px;
+  background: linear-gradient(
+    to right,
+    transparent,
+    var(--color-border) 15%,
+    var(--color-gold) 50%,
+    var(--color-border) 85%,
+    transparent
+  );
+  margin: 1rem 0;
+}
+
+.post-title {
+  font-family: var(--font-display);
+  font-size: 2rem;
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--color-text);
+  text-align: center;
+}
+
+.post-header .post-meta {
+  text-align: center;
+  margin-top: 0.5rem;
+  margin-bottom: 0.6rem;
+}
+.post-header .tags {
+  justify-content: center;
+}
+
+.post-image {
+  width: 100%;
+  height: auto;
+  border-radius: 1px;
+  margin-top: 1.5rem;
+  border: 1px solid var(--color-border);
+  box-shadow: 0 2px 14px rgba(0,0,0,0.2);
+}
+.post-image-caption {
+  font-family: var(--font-sans);
+  font-size: 0.82rem;
+  color: var(--color-text-muted);
+  text-align: center;
+  margin-top: 0.5rem;
+  font-style: italic;
+}
+
+/* ── PROSE BODY ────────────────────────────────── */
+
+.prose { max-width: 100%; }
+
+.prose h1,
+.prose h2,
+.prose h3,
+.prose h4,
+.prose h5 {
+  font-family: var(--font-display);
+  color: var(--color-text);
+}
+.prose h1 { font-size: 1.9rem;  margin: 2.25rem 0 1rem; }
+.prose h2 {
+  font-size: 1.4rem;
+  margin: 2.25rem 0 0.75rem;
+  padding-bottom: 0.3rem;
+  border-bottom: 1px solid var(--color-border-light);
+}
+.prose h3 { font-size: 1.2rem;  margin: 1.75rem 0 0.5rem; }
+.prose h4 { font-size: 1.05rem; margin: 1.4rem 0 0.4rem; }
+.prose h5 { font-size: 0.95rem; margin: 1.2rem 0 0.35rem; font-style: italic; }
+
+.prose p { margin-bottom: 1.3rem; }
+
+.prose ul,
+.prose ol { padding-left: 1.6rem; margin-bottom: 1.3rem; }
+.prose li  { margin-bottom: 0.35rem; }
+
+.prose blockquote {
+  border-left: 3px solid var(--color-gold);
+  padding: 0.1rem 0 0.1rem 1.1rem;
+  margin: 1.75rem 0;
+  color: var(--color-text-muted);
+  font-style: italic;
+}
+
+.prose figure {
+  margin: 2.25rem 0;
+  text-align: center;
+}
+.prose figure img {
+  max-width: 100%;
+  height: auto;
+  border: 1px solid var(--color-border);
+  box-shadow: 0 2px 10px rgba(0,0,0,0.14);
+}
+.prose figcaption {
+  font-family: var(--font-sans);
+  font-size: 0.82rem;
+  color: var(--color-text-muted);
+  margin-top: 0.6rem;
+  font-style: italic;
+}
+
+.prose img { max-width: 100%; height: auto; }
+
+.prose hr {
+  border: none;
+  margin: 2.5rem 0;
+  position: relative;
+  height: 1.2rem;
+}
+.prose hr::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 0; right: 0;
+  height: 1px;
+  background: var(--color-border-light);
+}
+.prose hr::before {
+  content: '— \2726 —';
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  color: var(--color-gold);
+  font-size: 0.8rem;
+  letter-spacing: 0.3em;
+  background: var(--color-bg);
+  padding: 0 0.75rem;
+  z-index: 1;
+}
+
+.prose div[style*="text-align: center"] {
+  text-align: center;
+}
+
+/* ── RESPONSIVE ────────────────────────────────── */
+
+@media (max-width: 600px) {
+  main {
+    border-left: none;
+    border-right: none;
+    outline: none;
+    padding: 0.5rem 1.1rem 2rem;
+  }
+  .post-title  { font-size: 1.6rem; }
+  .site-title  { font-size: 1.45rem; }
+  .site-nav    { gap: 1rem; }
+}

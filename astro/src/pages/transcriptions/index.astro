@@ -1,0 +1,38 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getCollection } from 'astro:content';
+import { withBase } from '../../lib/url';
+
+const posts = (await getCollection('transcriptions'))
+  .filter(p => !p.data.draft)
+  .sort((a, b) => b.data.date.getTime() - a.data.date.getTime());
+---
+
+<BaseLayout title="Transcriptions">
+  <div class="section-header">
+    <h1>Transcriptions</h1>
+    <p class="post-meta" style="margin-top: 0.5rem;">Transcribed historical documents and newspaper articles.</p>
+  </div>
+  <ul class="post-list">
+    {posts.map(post => (
+      <li class="post-list-item">
+        <h2 class="post-list-title">
+          <a href={withBase(`/transcriptions/${post.slug}/`)}>{post.data.title}</a>
+        </h2>
+        <div class="post-meta">
+          <time datetime={post.data.date.toISOString()}>
+            {post.data.date.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' })}
+          </time>
+          {post.data.author && <span> &middot; by {post.data.author}</span>}
+        </div>
+        {post.data.tags.length > 0 && (
+          <div class="tags">
+            {post.data.tags.map(tag => (
+              <a href={withBase(`/tags/${tag.toLowerCase().replace(/\s+/g, '-')}/`)} class="tag">{tag}</a>
+            ))}
+          </div>
+        )}
+      </li>
+    ))}
+  </ul>
+</BaseLayout>

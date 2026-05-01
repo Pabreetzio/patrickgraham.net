@@ -1,0 +1,19 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "type": "chrome",
+            "request": "launch",
+            "name": "Astro: Open patrickgraham.net",
+            "url": "http://localhost:4310",
+            "webRoot": "${workspaceFolder}/astro"
+        },
+        {
+            "type": "node-terminal",
+            "request": "launch",
+            "name": "Astro: npm run dev",
+            "command": "npm run dev",
+            "cwd": "${workspaceFolder}"
+        }
+    ]
+}

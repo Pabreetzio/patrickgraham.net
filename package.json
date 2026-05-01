@@ -1,4 +1,7 @@
 {
+  "scripts": {
+    "dev": "npm --prefix astro run dev"
+  },
   "dependencies": {
     "cypress": "^10.3.1"
   }

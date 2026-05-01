@@ -1,0 +1,69 @@
+
+> patrickgraham-net@0.0.1 dev
+> astro dev --host 127.0.0.1 --port 4322
+
+[2m15:24:35[22m [34m[types][39m Generated [2m1ms[22m
+[2m15:24:35[22m [34m[content][39m Syncing content
+[2m15:24:35[22m [34m[content][39m Astro config changed
+[2m15:24:35[22m [34m[content][39m Clearing content store
+[2m15:24:35[22m [34m[content][39m Synced content
+[2m15:24:35[22m [34m[vite][39m Re-optimizing dependencies because vite config has changed
+
+[42m[1m astro [22m[49m [32mv5.18.0[39m [2mready in[22m 606 [2mms[22m
+
+[2m┃[22m Local    [36mhttp://127.0.0.1:4322/[39m
+
+[2m15:24:35[22m [32mwatching for file changes...[39m
+[2m15:24:55[22m [34m[200][39m /family-writings/milton-clarence-blowers/ [2m41ms[22m
+[2m11:09:27[22m Configuration file updated. Restarting...
+[2m11:09:29[22m [34m[content][39m Syncing content
+[2m11:09:29[22m [34m[content][39m Astro config changed
+[2m11:09:29[22m [34m[content][39m Clearing content store
+[2m11:09:29[22m [34m[content][39m Synced content
+[2m11:09:29[22m [34m[types][39m Generated [2m898ms[22m
+[2m11:39:24[22m Configuration file updated. Restarting...
+[2m11:39:24[22m [34m[vite][39m Re-optimizing dependencies because vite config has changed
+[2m11:39:25[22m [34m[content][39m Syncing content
+[2m11:39:25[22m [34m[content][39m Astro config changed
+[2m11:39:25[22m [34m[content][39m Clearing content store
+[2m11:39:25[22m [34m[content][39m Synced content
+[2m11:39:25[22m [34m[types][39m Generated [2m887ms[22m
+[2m11:39:25[22m [34m[vite][39m Re-optimizing dependencies because vite config has changed
+[2m11:40:03[22m Configuration file updated. Restarting...
+[2m11:40:03[22m [34m[vite][39m Re-optimizing dependencies because vite config has changed
+[2m11:40:04[22m [34m[content][39m Syncing content
+[2m11:40:04[22m [34m[content][39m Synced content
+[2m11:40:04[22m [34m[types][39m Generated [2m587ms[22m
+[2m11:40:04[22m [34m[vite][39m Re-optimizing dependencies because vite config has changed
+[2m11:40:21[22m Configuration file updated. Restarting...
+[2m11:40:21[22m [34m[vite][39m Re-optimizing dependencies because vite config has changed
+[2m11:40:21[22m [34m[content][39m Syncing content
+[2m11:40:21[22m [34m[content][39m Synced content
+[2m11:40:21[22m [34m[types][39m Generated [2m606ms[22m
+[2m11:40:21[22m [34m[vite][39m Re-optimizing dependencies because vite config has changed
+[2m11:46:36[22m Configuration file updated. Restarting...
+[2m11:46:37[22m [34m[content][39m Syncing content
+[2m11:46:37[22m [34m[content][39m Astro config changed
+[2m11:46:37[22m [34m[content][39m Clearing content store
+[2m11:46:37[22m [34m[content][39m Synced content
+[2m11:46:37[22m [34m[types][39m Generated [2m912ms[22m
+[2m13:59:29[22m Configuration file updated. Restarting...
+[33m[1m13:59:29[22m [WARN] [glob-loader][39m Duplicate id "john-henry-johnson-trial" found in C:\Projects\patrickgraham.net\astro\src\content\posts\john-henry-johnson-trial.md. Later items with the same id will overwrite earlier ones.
+[2m13:59:29[22m [34m[glob-loader][39m Reloaded data from [32mjohn-henry-johnson-trial.md[39m
+[2m13:59:30[22m [34m[content][39m Syncing content
+[2m13:59:30[22m [34m[content][39m Synced content
+[2m13:59:30[22m [34m[types][39m Generated [2m642ms[22m
+[33m[1m13:59:45[22m [WARN] [glob-loader][39m Duplicate id "victory-gardens" found in C:\Projects\patrickgraham.net\astro\src\content\family-writings\victory-gardens.md. Later items with the same id will overwrite earlier ones.
+[2m13:59:45[22m [34m[glob-loader][39m Reloaded data from [32mvictory-gardens.md[39m
+[2m14:01:55[22m Configuration file updated. Restarting...
+[2m14:01:56[22m [34m[content][39m Syncing content
+[2m14:01:56[22m [34m[content][39m Astro config changed
+[2m14:01:56[22m [34m[content][39m Clearing content store
+[2m14:01:57[22m [34m[content][39m Synced content
+[2m14:01:57[22m [34m[types][39m Generated [2m1.04s[22m
+[2m14:13:53[22m Configuration file updated. Restarting...
+[2m14:13:54[22m [34m[content][39m Syncing content
+[2m14:13:54[22m [34m[content][39m Astro config changed
+[2m14:13:54[22m [34m[content][39m Clearing content store
+[2m14:13:54[22m [34m[content][39m Synced content
+[2m14:13:54[22m [34m[types][39m Generated [2m832ms[22m

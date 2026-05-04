@@ -565,6 +565,20 @@ main > article {
 
 .prose img { max-width: 100%; height: auto; }
 
+.prose .manuscript-image {
+  display: block;
+  filter: sepia(1) saturate(1) brightness(1) contrast(1);
+  margin: 2.25rem auto;
+  -webkit-mask-image:
+    linear-gradient(to right, transparent 0, #000 1.1rem, #000 calc(100% - 1.1rem), transparent 100%),
+    linear-gradient(to bottom, transparent 0, #000 1.1rem, #000 calc(100% - 1.1rem), transparent 100%);
+  -webkit-mask-composite: source-in;
+  mask-image:
+    linear-gradient(to right, transparent 0, #000 1.1rem, #000 calc(100% - 1.1rem), transparent 100%),
+    linear-gradient(to bottom, transparent 0, #000 1.1rem, #000 calc(100% - 1.1rem), transparent 100%);
+  mask-composite: intersect;
+}
+
 .prose hr {
   border: none;
   margin: 2.5rem 0;
@@ -595,6 +609,35 @@ main > article {
 
 .prose div[style*="text-align: center"] {
   text-align: center;
+}
+
+.markdown-include {
+  margin-top: 2.75rem;
+  padding-top: 0.5rem;
+}
+
+.chapter-links {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: 1.5rem;
+  font-family: var(--font-sans);
+  font-size: 0.82rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.chapter-links--next-only {
+  justify-content: flex-end;
+}
+
+.chapter-links--previous-only {
+  justify-content: flex-start;
+}
+
+.chapter-links a {
+  text-decoration: none;
 }
 
 /* ── RESPONSIVE ────────────────────────────────── */

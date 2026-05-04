@@ -8,7 +8,7 @@ export async function getStaticPaths() {
     ...(await getCollection('posts')),
     ...(await getCollection('family-writings')),
     ...(await getCollection('transcriptions')),
-  ].filter(p => !p.data.draft);
+  ].filter(p => !p.data.draft && !p.data.unlisted);
 
   const tagMap = new Map<string, typeof allPosts>();
   for (const post of allPosts) {

@@ -1,0 +1,23 @@
+---
+import { getEntry } from 'astro:content';
+
+interface Props {
+  collection?: 'posts' | 'family-writings' | 'transcriptions';
+  slug: string;
+  title?: string;
+}
+
+const { collection = 'family-writings', slug, title } = Astro.props;
+const entry = await getEntry(collection, slug);
+
+if (!entry) {
+  throw new Error(`MarkdownInclude could not find ${collection}/${slug}`);
+}
+
+const { Content } = await entry.render();
+---
+
+<section class="markdown-include">
+  {title && <h2>{title}</h2>}
+  <Content />
+</section>

@@ -41,6 +41,7 @@ const postSchema = z.object({
   caption: z.string().optional(),
   author: z.string().optional(),
   draft: z.boolean().default(false),
+  unlisted: z.boolean().default(false),
   relationship: relationshipSchema,
 });
 

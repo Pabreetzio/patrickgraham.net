@@ -7,7 +7,7 @@ const allPosts = [
   ...(await getCollection('posts')),
   ...(await getCollection('family-writings')),
   ...(await getCollection('transcriptions')),
-].filter(p => !p.data.draft);
+].filter(p => !p.data.draft && !p.data.unlisted);
 
 const tagCounts = new Map<string, number>();
 for (const post of allPosts) {

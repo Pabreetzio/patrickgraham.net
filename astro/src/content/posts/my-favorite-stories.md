@@ -12,7 +12,7 @@ Ida and George Perkins shared a love of music and had two kids together, but by 
 
 ## Look over there!
 
-Shortly after emerging victorious in one of the battles of the western isles in 1590, Kenneth MacLean was confronted by my earliest known patrilineal ancestor, MacIlvernock Graham of Oib. After a heated exchange of words MacIlvernock said "Look at that beautiful ship under full sail coming down the Sound of Jura" and as soon as Kenneth turned around MacIlvernock plunged his dagger into Kenneth's side. Today that spot is still known as Kenneth's Tomb.
+Shortly after emerging victorious in one of the battles of the western isles in 1590, Kenneth MacLean was confronted by my earliest known patrilineal ancestor, MacIlvernock Graham of Oib. After a heated exchange of words MacIlvernock said "Look at that beautiful ship under full sail coming down the Sound of Jura" and as soon as Kenneth turned around MacIlvernock plunged his dagger into Kenneth's side. Today that spot is still known as [Kenneth's Tomb](/transcriptions/antiquities-and-scenery-of-north-knapdale#kenneths-tomb).
 
 ## He Demanded His Own Lawyers Take His Place in Jail
 

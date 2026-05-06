@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 112" role="img" aria-labelledby="title desc">
+  <title id="title">Keith coat of arms</title>
+  <desc id="desc">White shield with a chief of alternating red and gold vertical stripes.</desc>
+  <defs>
+    <clipPath id="shield">
+      <path d="M14 8h68v47c0 22-13 39-34 49-21-10-34-27-34-49V8Z"/>
+    </clipPath>
+  </defs>
+  <g clip-path="url(#shield)">
+    <path fill="#f8f2de" d="M0 0h96v112H0z"/>
+    <g>
+      <path fill="#9d231d" d="M14 8h9.72v38H14z"/>
+      <path fill="#d4a843" d="M23.72 8h9.72v38h-9.72z"/>
+      <path fill="#9d231d" d="M33.44 8h9.72v38h-9.72z"/>
+      <path fill="#d4a843" d="M43.16 8h9.72v38h-9.72z"/>
+      <path fill="#9d231d" d="M52.88 8h9.72v38h-9.72z"/>
+      <path fill="#d4a843" d="M62.6 8h9.72v38H62.6z"/>
+      <path fill="#9d231d" d="M72.32 8H82v38h-9.68z"/>
+    </g>
+  </g>
+</svg>

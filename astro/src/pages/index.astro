@@ -12,6 +12,10 @@ const familyWritings = (await getCollection('family-writings'))
   .filter(p => !p.data.draft && !p.data.unlisted)
   .sort((a, b) => b.data.date.getTime() - a.data.date.getTime());
 
+const transcriptions = (await getCollection('transcriptions'))
+  .filter(p => !p.data.draft)
+  .sort((a, b) => b.data.date.getTime() - a.data.date.getTime());
+
 const featuredAncestorStories = [
   {
     name: 'Milton Blowers',
@@ -39,6 +43,21 @@ const featuredAncestorStories = [
     image: '/image/thomas-previc.png',
     href: '/family-writings/the-previc-family-and-store/',
     pronoun: 'his',
+  },
+] as const;
+
+const familyLines = [
+  {
+    surname: 'Graham',
+    crest: '/image/crests/graham.svg',
+  },
+  {
+    surname: 'Keith',
+    crest: '/image/crests/keith.svg',
+  },
+  {
+    surname: 'Lester',
+    crest: '/image/crests/lester.svg',
   },
 ] as const;
 ---
@@ -118,4 +137,44 @@ const featuredAncestorStories = [
       </ul>
     </section>
   )}
+
+  {transcriptions.length > 0 && (
+    <section class="home-transcriptions">
+      <div class="featured-section-header">
+        <h2>Transcripts</h2>
+        <a href={withBase('/transcriptions/')} class="view-all-link">
+          View all transcripts <span aria-hidden="true">&rarr;</span>
+        </a>
+      </div>
+      <ul class="post-list">
+        {transcriptions.map(post => (
+          <li class="post-list-item">
+            <h3 class="post-list-title">
+              <a href={withBase(`/transcriptions/${post.slug}/`)}>{post.data.title}</a>
+            </h3>
+            <div class="post-meta">
+              <time datetime={post.data.date.toISOString()}>
+                {post.data.date.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' })}
+              </time>
+              {post.data.author && <span> &middot; by {post.data.author}</span>}
+            </div>
+          </li>
+        ))}
+      </ul>
+    </section>
+  )}
+
+  <section class="family-lines" aria-labelledby="family-lines-heading">
+    <div class="featured-section-header family-lines-header">
+      <h2 id="family-lines-heading">Family Lines &amp; Surnames</h2>
+    </div>
+    <ul class="family-line-list">
+      {familyLines.map(line => (
+        <li class="family-line-item">
+          <img src={withBase(line.crest)} alt={`${line.surname} coat of arms`} class="family-line-crest" loading="lazy" />
+          <span class="family-line-name">{line.surname}</span>
+        </li>
+      ))}
+    </ul>
+  </section>
 </BaseLayout>

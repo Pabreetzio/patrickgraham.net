@@ -333,6 +333,59 @@ main > article {
   margin-bottom: 0;
 }
 
+/* ── FAMILY LINES ─────────────────────────────── */
+
+.family-lines {
+  margin-top: 3rem;
+  margin-bottom: 3rem;
+  display: none; /* Hidden on homepage for now */
+}
+
+.home-transcriptions {
+  margin-top: 3rem;
+}
+
+.family-lines-header {
+  margin-bottom: 1rem;
+}
+
+.family-line-list {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.85rem;
+  list-style: none;
+}
+
+.family-line-item {
+  display: flex;
+  align-items: center;
+  min-height: 5.75rem;
+  gap: 0.85rem;
+  padding: 0.75rem 0.9rem;
+  border: 1px solid var(--color-border);
+  background: var(--color-surface);
+  box-shadow:
+    inset 0 0 0 3px var(--color-bg),
+    inset 0 0 0 4px var(--color-border-light);
+}
+
+.family-line-crest {
+  flex: 0 0 auto;
+  width: 3.7rem;
+  height: 4.35rem;
+  object-fit: contain;
+  filter: drop-shadow(0 2px 2px rgba(28,17,8,0.18));
+}
+
+.family-line-name {
+  min-width: 0;
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  font-weight: 700;
+  line-height: 1.1;
+  color: var(--color-text);
+}
+
 /* ── FEATURED ANCESTORS ───────────────────────── */
 
 .featured-ancestors {
@@ -349,6 +402,7 @@ main > article {
   border-bottom: 2px solid var(--color-border);
 }
 
+.featured-section-header h2,
 .featured-section-header h1 {
   font-family: var(--font-display);
   font-size: 1.6rem;
@@ -655,6 +709,7 @@ main > article {
 }
 
 @media (max-width: 980px) {
+  .family-line-list,
   .ancestor-card-grid {
     grid-template-columns: 1fr;
   }
@@ -677,5 +732,14 @@ main > article {
 
   .ancestor-card-image {
     min-height: 9.5rem;
+  }
+
+  .family-line-item {
+    min-height: 5.25rem;
+  }
+
+  .family-line-crest {
+    width: 3.25rem;
+    height: 3.85rem;
   }
 }

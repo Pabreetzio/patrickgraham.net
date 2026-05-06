@@ -89,3 +89,45 @@ Images live in `astro/public/image/` and are referenced in frontmatter as `/imag
 - Tag URLs are lowercased and space-to-hyphen slugified.
 - The `transcriptions` collection is linked from posts but is not in the main nav.
 - Add RSS (`@astrojs/rss`) and sitemap (`@astrojs/sitemap`) later if needed.
+
+## Transcribing Scanned PDFs
+
+Learned from the *Families of Knapdale* project (2026-05).
+
+### OCR Approach — Claude Vision (No External OCR Tool Needed)
+
+The PDF was entirely scanned images with no text layer. Rather than Tesseract (which was not installed), the workflow was:
+
+1. **Render pages to PNG with PyMuPDF (`fitz`).**
+   - Install: `pip install pymupdf`
+   - Survey pass at 2× zoom (fast overview); transcription pass at 4× zoom (readable detail).
+   - Each PDF page showed two book pages side-by-side; crop or read both halves as needed.
+
+   ```python
+   import fitz
+   doc = fitz.open("path/to/file.pdf")
+   page = doc[0]  # 0-indexed
+   mat = fitz.Matrix(4.0, 4.0)  # 4× zoom ≈ 400 DPI
+   pix = page.get_pixmap(matrix=mat)
+   pix.save("output.png")
+   # Use doc.page_count (not doc.pages()) for page count
+   ```
+
+2. **Read PNGs with the `Read` tool** — Claude's vision reads the image and transcribes it directly. No `pytesseract` or other tool required.
+
+3. **Extract images from PDF** — render the specific page at high zoom (3×) and crop if needed, then save to `astro/public/image/`.
+
+### Workflow for Long Documents
+
+- **Work one section at a time.** Large documents exceed Claude's output-token limit if attempted in one shot. Write a section, `Edit`/append to the file, confirm saved, then continue.
+- **Survey first.** Render all pages at 2× and read them to map the structure before transcribing.
+- **Re-render key pages at 4×** for detail when transcribing dense text.
+- **Note scan anomalies** in the transcription (missing pages, handwritten notes, blank pages).
+- **TOC anchor links**: Astro auto-generates heading IDs by lowercasing and hyphenating; write the TOC first with placeholder `#slugs`, then verify against actual headings at the end.
+
+### Files from the Knapdale Transcription
+
+- Rendered pages: `C:\Users\pabre\Downloads\knapdale_pages\` (2× survey) and `knapdale_zoom\` (4× detail)
+- Cover image: `astro/public/image/knapdale-cover.png`
+- Maps: `astro/public/image/knapdale-kintyre-map.png`, `knapdale-southwestern-scotland-map.png`
+- Transcription: `astro/src/content/transcriptions/families-of-knapdale.md`
